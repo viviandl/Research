@@ -46,6 +46,7 @@
 \DeclareMathOperator{\pr}{\mathrm{pr}}
 \DeclareMathOperator*{\im}{\mathrm{im}}
 \DeclareMathOperator{\bnd}{\partial}
+\DeclareMathOperator{\tup}{\mathrm{Tup}}
 
 
 
@@ -56,6 +57,7 @@
 \newcommand{\sclass}{$\stargraph{}$-class}
 
 \newcommand{\stargraph}[1]{\graphfont{S}_{#1}}
+\newcommand{\grafica}{\graphfont{\Gamma}}
 \newcommand{\bbR}{\mathbb{R}}
 \newcommand{\bbZ}{\mathbb{Z}}
 \newcommand{\bbN}{\mathbb{N}}
@@ -81,10 +83,10 @@
 \justifying
 
 \begin{definition*}
-    Let $\mathsf{\Gamma}$ a graph and use $V$ to denote the set of its vertices. For a number $n\in \mathbb{N}$ and $W\subseteq V$, define the \emph{configuration space with sinks} as \[F_n^{\text{\hspace{2pt}sink}}(\mathsf{\Gamma})=\{(x_1,\dots, x_n)\in \mathsf{\Gamma}^n \mid \hspace{5pt}  \text{for $i\neq j$, $x_i\neq x_j$ or $x_i =x_j\in W$}\},\]
+    Let $\mathsf{\grafica}$ a graph and use $V$ to denote the set of its vertices. For a number $n\in \mathbb{N}$ and $W\subseteq V$, define the \emph{configuration space with sinks} as \[F_n(\mathsf{\grafica}, W)=\{(x_1,\dots, x_n)\in \mathsf{\grafica}^n \mid \hspace{5pt}  \text{for $i\neq j$, $x_i\neq x_j$ or $x_i =x_j\in W$}\},\]
     where the vertices in $W$ are called the \emph{sink vertices}.
 \end{definition*} 
-\begin{construction}[Cube complex $K_n(\mathsf{\Gamma})$]\label{const} \hfill 
+\begin{construction}[Cube complex $K_n(\mathsf{\grafica})$]\label{const} \hfill 
     \vspace{5pt}
 
   Let $E$ and $V$ be respectively the set of edges and the set of essential vertices  of $\mathsf{\Gamma}$, and give $\mathsf{\Gamma}$ the path metric such that each edge has length $1$. We define each edge $e$ in $\mathsf{\Gamma}$ to have two distinct \emph{half edges}, each of them pointing towards each vertex respectively. For each half edge $h$ that comes from an edge that's not adyacent to any sink, we call $\partial_1 h$ the vertex incident to $h$ and $\partial_0 h$ the edge given by the half edge. If $e$ is an edge incident to one sink vertex, it only has one half edge associated to it, and then $\partial_0h$ is the sink vertex next to it and $\partial_1h$ is the non sink vertex adyacent to it. If $e$ is an edge next to two sink vertices, then pick an orientation on $e$ and call $\partial_0h$ the starting vertex of $e$ and $\partial_1h$ the ending vertex of $e$. 
@@ -196,9 +198,54 @@ Then the set $S$ corresponds to the cell $(f, S)$ where function $f$ is given by
 
      A set $S\in P_{\varphi}$ satisfies the conditions 1-4, and these have the property that a set $S$ of half edges satisfy them if and only if each subset of $S$ with cardinality 2 does. Then this is a flag complex
 \end{proof}
-hola
-hola
 
+\rule{\linewidth}{0.1mm}
+
+\begin{construction}[Cube complex $K_n(\mathsf{\grafica})$ in the ordered case]\label{const} \hfill 
+    \vspace{5pt}
+
+  %Let $E$ and $V$ be respectively the set of edges and the set of essential vertices  of $\mathsf{\Gamma}$, and give $\mathsf{\Gamma}$ the path metric such that each edge has length $1$. We define each edge $e$ in $\mathsf{\Gamma}$ to have two distinct \emph{half edges}, each of them pointing towards each vertex respectively. For each half edge $h$ that comes from an edge that's not adyacent to any sink, we call $\partial_1 h$ the vertex incident to $h$ and $\partial_0 h$ the edge given by the half edge. If $e$ is an edge incident to one sink vertex, it only has one half edge associated to it, and then $\partial_0h$ is the sink vertex next to it and $\partial_1h$ is the non sink vertex adyacent to it. If $e$ is an edge next to two sink vertices, then pick an orientation on $e$ and call $\partial_0h$ the starting vertex of $e$ and $\partial_1h$ the ending vertex of $e$. 
+
+
+
+  Denote by $N$ the set $\{1, 2, \dots n \}$ and by $$\tup_n(\mathbf{N}) = \bigcup_{k=0}^n N^k$$ the set of ordered $k$-tuples of elements in $N$ for all $k\leq n$.
+  
+ We define an abstract poset $P_n(\mathsf{\Gamma})= (P_n^{(0)}(\mathsf{\Gamma}), P_n^{(1)}(\mathsf{\Gamma}), \dots , P_n^{(k)}(\mathsf{\Gamma}), \dots)$ where $P_n^{(k)}(\mathsf{\Gamma})$ is the set of $k$-faces of $P_n(\mathsf{\Gamma})$ defined by pairs $(f, S)$ such that:
+ \begin{enumerate}
+    \item[(a)] $f: E\sqcup V \to \bbN$ is a function.
+    \item[(b)] $S=\{h_1, \dots, h_k\}$ is a set consisting of exactly $k$ half edges of $\mathsf{\Gamma}$.
+    \item[(c)] $\partial_1h_i\in V$ for $i\in \{1, \dots, k\}$ and if $i\neq j$, either $\partial_1 h_i\neq \partial_1 h_j$ or $\partial_1h_i=\partial_1h_j\in W$.
+    \item[(d)] If $e$ is adyacent to one or two sinks, $f(e)=0$.
+    \item[(e)] $f(v)\in \{0, 1\}$ for each $v\in V \setminus W$ and if $\partial_1 h_i\in V\setminus W$, $f(v(h_i))=0$. 
+    \item[(f)] $\sum_{a\in V\sqcup E }f(a)= n-k$.
+ \end{enumerate}
+
+ Then, the $0$-faces correspond to the configurations of particles among the graph such that there is no particles on edges incident to one or two sink vertices. The set $S$ on a $k$- face, represent the independent movements of $k$ particles on the graph. If $h_i$ comes from an edge non adyacent to a sink, then it represent a movement from the edge to $\bnd_1 h_i$ . If $h_i$ comes from an edges adyacent to one or two sinks, it represents a movement form the sink vertex to its adjacent vertex $\bnd h_i$.
+
+ Given $(f_1, S)$ and $(f_2, S\cup\{h\})$ with $s\notin S$, we say $(f_1, S) \prec (f_2, S\cup \{h\})$ if one of these cases holds:
+
+ \begin{multicols}{2}
+ \begin{itemize}
+    \item[(i)] \[f_1(s)= \begin{cases} 
+      f_2(a)+1 & \text{if   }a= \bnd_0h \\
+      f_2(a) & \text{otherwise}
+   \end{cases}
+\]
+
+\item[(ii)] \[f_1(s)= \begin{cases} 
+      f_2(a)+1 & \text{if   }a= \bnd_1h \\
+      f_2(a) & \text{otherwise}
+   \end{cases}
+\]
+\end{itemize}
+\end{multicols}
+
+This is a partial order on the set of faces of $P_n(\mathsf(\Gamma))$ and we take it as the relation of being a face in $P_n(\mathsf(\Gamma))$. Observe that $P_n(\mathsf(\Gamma))$ is the face poset of a cube complex which we denote as $K_n(\mathsf(\Gamma))$.
+   
+
+
+
+\end{construction}
 \end{document}
 
 
