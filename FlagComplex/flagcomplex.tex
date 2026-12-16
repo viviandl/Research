@@ -1,5 +1,5 @@
 
-\documentclass{article}
+\documentclass[12pt]{article}
 \usepackage{stmaryrd}
 \usepackage{silence}
 \usepackage{upgreek}
@@ -18,17 +18,24 @@
 \usepackage{url}
 \usepackage{hyperref}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage{amsthm}
 \usepackage{ragged2e}
 \usepackage{subfigure}
 \usepackage{fancyhdr}
 \usepackage{lipsum}
-\usepackage{amsthm}
+
 \usepackage{cleveref}
 \usepackage{showlabels}
+\usepackage{tabularx}
+\usepackage{setspace}
+\onehalfspacing 
+
+
+
 \input xy
 \xyoption{all}
-\usepackage[textheight=8in, textwidth=6in]{geometry}
+\usepackage[textheight=9in, textwidth=6.8in]{geometry}
 \usepackage[all]{xy}
 \usepackage[backend=biber, style=authoryear]{biblatex}
 \addbibresource{bibliography.bib}
@@ -63,25 +70,57 @@
 \newcommand{\bbZ}{\mathbb{Z}}
 \newcommand{\bbN}{\mathbb{N}}
 
+\theoremstyle{definition}
 \newtheorem{definition}{Definition}
 \newtheorem{construction}{Construction}
+\newtheorem{observation}{Observation}
+\newtheorem*{definition*}{Definition}
+\newtheorem*{construction*}{Construction}
+\newtheorem*{observation*}{Observation}
+
+\theoremstyle{plain}
 \newtheorem{proposition}{Proposition}
 \newtheorem{lemma}{Lemma}
 \newtheorem{theorem}{Theorem}
-\newtheorem{observation}{Observation}
-
-\newtheorem*{definition*}{Definition}
-\newtheorem*{construction*}{Construction}
 \newtheorem*{proposition*}{Proposition}
 \newtheorem*{theorem*}{Theorem}
-\newtheorem*{observation*}{Observation}
 
 
-\pagestyle{headings}
 
+%\pagestyle{fancy}
+%\fancyhf{}
+%\renewcommand{\headrulewidth}{0.4pt}
+%\lhead{\small{MY NOTEBOOK}}
+%\rhead{\small Page \thepage}
 
 \begin{document}
+
+
+
+% --- NOTEBOOK TITLE BLOCK ---
+\noindent
+
+\begin{center}
+{\large\textbf{Doctoral Research Notebook \#1}}\\[0.35cm]
+\normalsize{Flag complex model for configuration spaces with sinks 
+}
+\noindent\rule{\textwidth}{0.75pt}
+\end{center}
+
+
+
+%%% TABLE CREATED W GEMINI??? %%%
+%\noindent
+%\begin{tabularx}{\textwidth}{@{}l X@{}}
+  %\textbf{Topic:} & Flag complex model for configuration spaces with sinks \\[0.35cm]
+
+ % \textbf{Date Started:} & \rule{0pt}{1.1em}\hrulefill
+   % \hspace{1.5em}\textbf{Notebook \#:} \rule{0pt}{1.1em}\rule{2.5cm}{0.4pt} \\
+%\end{tabularx}
+
 \justifying
+\subsubsection*{MODEL FOR UNORDERED CONFIGURATION SPACES}
+\vspace{0.3 cm}
 
 \begin{definition*}
     Let $\mathsf{\grafica}$ a graph and use $V$ to denote the set of its vertices. For a number $n\in \mathbb{N}$ and $W\subseteq V$, define the \emph{configuration space with sinks} as \[F_n(\mathsf{\grafica}, W)=\{(x_1,\dots, x_n)\in \mathsf{\grafica}^n \mid \hspace{5pt}  \text{for $i\neq j$, $x_i\neq x_j$ or $x_i =x_j\in W$}\},\]
@@ -164,10 +203,9 @@ Given $(S, g)$ we construct the cell $(S, f_g)$ where $f_g$ is given by
         \varphi(a) & \text{if } a\in V\setminus \{\bnd_0h \mid h\in S\}\cup \{\bnd_1 h \mid h\in S\}\\ 
 0 &  \text{if } a\in  \{\bnd_1 h \mid h\in S\} \setminus \left( W \cap \{\bnd_1 h \mid h\in S\} \right) \\ 
 %\varphi(a)+\sum\limits_{\{h\in S \mid \bnd_0h = a\}} (\varphi(\bnd_1h)-1) & \text{if } a\in E\\
- \varphi(a)+ \sum (-1)^{\epsilon(h,a)} (g(h)+\eps) &  \text{if } a\in \left( \{\bnd_1 h \mid h\in S\} \cup \{\bnd_0 h \mid h\in S\}\right) \cap W 
+ \varphi(a)+ \sum (-1)^{\epsilon(h,a)} (g(h)+\eps) &  \text{if } a\in \left( \{\bnd_1 h \mid h\in S\} \cup \{\bnd_0 h \mid h\in S\}\right) \cap W \\
     \end{cases}
-
-   \end{align*}
+ \end{align*}
 
 
 
@@ -200,8 +238,12 @@ Given $(S, g)$ we construct the cell $(S, f_g)$ where $f_g$ is given by
       &\varphi(\bnd_1 h_1)+ (-1)^{\epsilon(h_1,\bnd_1 h_1)} (g(h_1)+\epsilon(h_1,\bnd_1 h_1)) = \varphi(\bnd_1 h_1)-(g(h_1)+1) =  \varphi(\bnd_1 h_1)-1 =f_1(\bnd_1 h_1) \geq 0
      \end{align*}
 
-     Now assume that $S= \{h_1,\dots, h_{r-1}\}$ with $f_{r-1}$ be a cell containing $x$ such that 
+    \noindent Now assume that $S= \{h_1,\dots, h_{r-1}\}$ with $f_{r-1}$ be a cell containing $x$ such that $$f_{r-1}(a)=\varphi(a)+\sum (-1)^{\eps}(g(h)+\eps)$$
 
+     For $(S\cup h_r, f_r)$, we have that either $f_{r-1}(\bnd_0 h_r)-1= f_r(\bnd_0 h_r)$ or $f_{r-1}(\bnd_1 h_r)-1 = f_r(\bnd_1 h_r)$. In the first case
+     \begin{align*}
+     f_{r}(\bnd_0 h_r)&=\varphi(\bnd_0 h_r)+\sum (-1)^{\eps}(g(h)+\eps) \\ &= \varphi(a)+ \sum (-1)^{\eps}(g(h)+\eps)+(-1)^{\eps}(g(h)+\eps)
+     \end{align*}
       % Observe that, for any $(\psi, S)$, there exist one 1-cell $(f,h)$ with $(\psi, \{\emptyset\})\prec (f,h)\prec (\psi, S)$ for each $h\in S$. To prove 3, we take $(f, \{h\})$ one of these 1-cells. Then either $\varphi(\bnd_0h)= f(\bnd_0h) +1$, or $\varphi(\bnd_1h)= f(\bnd_1h) +1$. Hence $\varphi(\bnd_0h)\geq 1$ or $\varphi(\bnd_1h)\geq 1$, and the result follows for every $h\in S$.
 
 %To prove 4, we suppose $\mid S\mid \geq 2$ and take $h_1\in S$ such that $h_2=-h_1\in S$ too. Observe that then, $\bnd_0 h_1 = \bnd_0 h_2$. It follows that there is a 2-cell $(f, \{h_1, h_2\})$ and also 1-cells $(f_1, h_1)$ and $(f_2, h_2)$ such that $(\varphi, \{\emptyset\})\prec (f_1, \{h_1\})\prec (f, \{h_1, h_2\})$ and $(\varphi, \{\emptyset\})\prec (f_2, \{h_2\})\prec (f, \{h_1, h_2\})$. We will prove that $\varphi(\bnd_0 h_1)+ \varphi(\bnd_1 h_1) +\varphi(\bnd_1 h_2)\geq 2$ in each of the following cases:
@@ -236,7 +278,9 @@ Given $(S, g)$ we construct the cell $(S, f_g)$ where $f_g$ is given by
      A set $S\in P_{\varphi}$ satisfies the conditions 1-4, and these have the property that a set $S$ of half edges satisfy them if and only if each subset of $S$ with cardinality 2 does. Then this is a flag complex
 \end{proof}
 
-\rule{\linewidth}{0.1mm}
+\newpage
+
+\subsubsection*{MODEL FOR ORDERED CONFIGURATION SPACES}
 
 \begin{construction}[Cube complex $K_n(\mathsf{\grafica})$ in the ordered case]\label{const2} \hfill 
     \vspace{5pt}
